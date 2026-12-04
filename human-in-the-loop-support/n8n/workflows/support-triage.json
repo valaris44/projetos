@@ -1,0 +1,28 @@
+{
+  "name": "Support Triage Webhook",
+  "nodes": [
+    {
+      "parameters": {"httpMethod": "POST", "path": "support-request", "responseMode": "lastNode", "options": {}},
+      "id": "support-webhook-trigger",
+      "name": "Receive support request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "support-request"
+    },
+    {
+      "parameters": {"method": "POST", "url": "http://host.docker.internal:8000/tickets", "sendBody": true, "specifyBody": "json", "jsonBody": "={{ JSON.stringify({ message: $json.body.message, ticket_id: $json.body.ticket_id }) }}", "options": {}},
+      "id": "submit-triage-ticket",
+      "name": "Classify and queue for review",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    }
+  ],
+  "connections": {"Receive support request": {"main": [[{"node": "Classify and queue for review", "type": "main", "index": 0}]]}},
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "versionId": "8ad06d77-45e6-4f33-9ef8-54b3e1a0e899",
+  "meta": {"templateCredsSetupCompleted": true},
+  "tags": []
+}

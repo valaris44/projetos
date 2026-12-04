@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agende uma revisão na Oficina Horizonte, com transparência e cuidado em cada etapa.">
+  <title>Oficina Horizonte | Cuidado que acompanha você</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="agendamento.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#inicio" aria-label="Oficina Horizonte, início">
+      <span class="marca-simbolo" aria-hidden="true">H</span>
+      <span>OFICINA <strong>HORIZONTE</strong></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">A oficina</a>
+      <a class="botao botao-cabecalho" href="#agendar">Agendar revisão <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-conteudo">
+        <p class="sobretitulo"><span></span> MECÂNICA COM CONVERSA CLARA</p>
+        <h1>Oficina<br>Horizonte<span class="ponto">.</span></h1>
+        <p class="hero-resumo">Seu carro em boas mãos. Diagnóstico honesto, serviço bem feito e você sempre sabendo o que acontece.</p>
+        <a class="botao botao-claro" href="#agendar">Agendar uma revisão <span aria-hidden="true">↗</span></a>
+        <p class="hero-nota">Rua das Palmeiras, 248 <span aria-hidden="true">·</span> Ouro Preto, MG</p>
+      </div>
+      <div class="hero-legenda"><span>01 / 03</span> Cuidado de verdade, do primeiro contato à entrega.</div>
+    </section>
+
+    <section class="faixa-info" aria-label="Informações da oficina">
+      <p><strong>Seg–Sex</strong> 08h às 18h</p>
+      <p><strong>Sábado</strong> 08h às 12h</p>
+      <p><strong>Atendimento</strong> com hora marcada</p>
+    </section>
+
+    <section class="secao-servicos" id="servicos">
+      <div class="secao-intro">
+        <p class="sobretitulo"><span></span> O QUE FAZEMOS</p>
+        <h2>Manutenção sem<br>complicação.</h2>
+        <p>Explicamos o que o carro precisa antes de começar. Você aprova cada etapa.</p>
+      </div>
+      <div class="lista-servicos">
+        <article class="servico"><span class="numero">01</span><div><h3>Revisão preventiva</h3><p>Óleo, filtros, freios e os itens que mantêm sua rotina em movimento.</p></div><span class="servico-icone" aria-hidden="true">↗</span></article>
+        <article class="servico"><span class="numero">02</span><div><h3>Diagnóstico</h3><p>Investigação cuidadosa para encontrar a causa, não só apagar o sinal.</p></div><span class="servico-icone" aria-hidden="true">↗</span></article>
+        <article class="servico"><span class="numero">03</span><div><h3>Freios e suspensão</h3><p>Mais segurança e conforto para a cidade e para a estrada.</p></div><span class="servico-icone" aria-hidden="true">↗</span></article>
+        <article class="servico"><span class="numero">04</span><div><h3>Elétrica automotiva</h3><p>Bateria, alternador e sistemas elétricos avaliados com precisão.</p></div><span class="servico-icone" aria-hidden="true">↗</span></article>
+      </div>
+    </section>
+
+    <section class="sobre" id="sobre">
+      <div class="sobre-frase"><span aria-hidden="true">“</span><p>Confiança também faz parte da manutenção.</p></div>
+      <div class="sobre-texto"><p class="sobretitulo"><span></span> NOSSO JEITO</p><p>Somos uma oficina de bairro que acredita em serviço bem explicado. Você acompanha o diagnóstico, recebe o orçamento antes do reparo e decide com tranquilidade.</p><a href="#agendar">Venha conversar com a gente <span aria-hidden="true">→</span></a></div>
+    </section>
+
+    <section class="agendamento" id="agendar">
+      <div class="agendamento-intro">
+        <p class="sobretitulo"><span></span> PRÓXIMO PASSO</p>
+        <h2>Vamos cuidar<br>do seu carro?</h2>
+        <p>Escolha um dia e conte o que está acontecendo. Retornamos para confirmar o horário.</p>
+        <div class="telefone"><span aria-hidden="true">☎</span><div><small>Prefere ligar?</small><a href="tel:+553135551248">(31) 3555-1248</a></div></div>
+      </div>
+      <form class="formulario" id="formulario-agendamento">
+        <div class="campo campo-duplo">
+          <label>Seu nome<input name="nome" autocomplete="name" required maxlength="80" placeholder="Como podemos chamar você?"></label>
+          <label>Telefone<input name="telefone" type="tel" autocomplete="tel" required minlength="8" maxlength="20" placeholder="(31) 99999-9999"></label>
+        </div>
+        <div class="campo campo-duplo">
+          <label>Serviço
+            <select name="servico" required>
+              <option value="" disabled selected>Selecione um serviço</option>
+              <option>Revisão preventiva</option><option>Diagnóstico</option><option>Freios e suspensão</option><option>Elétrica automotiva</option><option>Outro assunto</option>
+            </select>
+          </label>
+          <label>Dia preferido<input name="data" type="date" required></label>
+        </div>
+        <label class="campo">O que está acontecendo? <span class="opcional">opcional</span><textarea name="observacao" rows="3" maxlength="400" placeholder="Um barulho, uma luz no painel, uma revisão... "></textarea></label>
+        <button class="botao botao-verde" type="submit">Enviar pedido de horário <span aria-hidden="true">↗</span></button>
+        <p class="aviso-form" id="status-formulario" role="status" aria-live="polite">Este formulário é uma demonstração e salva o pedido somente neste navegador.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape"><a class="marca marca-rodape" href="#inicio"><span class="marca-simbolo">H</span><span>OFICINA <strong>HORIZONTE</strong></span></a><p>Rua das Palmeiras, 248 · Ouro Preto, MG</p><p>© 2026 Oficina Horizonte</p></footer>
+</body>
+</html>

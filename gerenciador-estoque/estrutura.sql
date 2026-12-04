@@ -1,0 +1,25 @@
+CREATE DATABASE IF NOT EXISTS estoque_simples
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE estoque_simples;
+
+CREATE TABLE IF NOT EXISTS produtos (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  codigo VARCHAR(40) NOT NULL UNIQUE,
+  nome VARCHAR(120) NOT NULL,
+  categoria VARCHAR(80) NOT NULL DEFAULT '',
+  quantidade INT UNSIGNED NOT NULL DEFAULT 0,
+  estoque_minimo INT UNSIGNED NOT NULL DEFAULT 0,
+  criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS movimentacoes (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  produto_id INT UNSIGNED NOT NULL,
+  tipo ENUM('entrada', 'saida') NOT NULL,
+  quantidade INT UNSIGNED NOT NULL,
+  observacao VARCHAR(180) NOT NULL DEFAULT '',
+  criada_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_movimentacoes_produtos FOREIGN KEY (produto_id)
+    REFERENCES produtos(id) ON DELETE RESTRICT,
+  INDEX idx_movimentacoes_criada_em (criada_em)
+);

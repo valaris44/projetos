@@ -1,0 +1,1 @@
+"""Municipal indicator ingestion package."""
